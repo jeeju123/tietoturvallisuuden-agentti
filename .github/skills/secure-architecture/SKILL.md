@@ -33,7 +33,7 @@ Start by understanding DFD structure with trust boundaries and load it to contex
    - Flows (`tm.Flow`)
    - Boundaries (`tm.Boundary`)
 
-2. In `threat-model.json` file, look for the previously found decomposition elements. For each element, find the associated `threats` array. From the array continue to collect the following information:
+2. In `threat-model-results.json` file, look for the previously found decomposition elements. For each element, find the associated `threats` array. From the array continue to collect the following information:
    - Type (`type`)
    - Title (`title`)
    - Description (`description`)

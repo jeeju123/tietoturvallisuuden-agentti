@@ -22,7 +22,7 @@ metadata:
   - **Fail securely**: Ensure that systems and applications fail in a secure manner, avoiding the exposure of sensitive information or leaving the system in an insecure state
 
 ## Analyze the threat model
-**If artefact `threat-model.json` exists in `artefact/` folder** analyze the threat model to enrich your understanding of potential coding vulnerabilities and their impact on broader system security. 
+**If artefact `threat-model-results.json` exists in `artefact/` folder** analyze the threat model to enrich your understanding of potential coding vulnerabilities and their impact on broader system security. 
   1. Identify trust-boundaries, data assets, and potential entry points for attackers
   2. Understand data flow within the system, including how data moves between components and where it may be exposed to potential threats
   3. Look through the threat modelled threats and mitigations to identify areas where additional security controls or code changes may be necessary

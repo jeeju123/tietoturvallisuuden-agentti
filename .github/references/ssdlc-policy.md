@@ -69,7 +69,7 @@ Pre-task checks:
 Post-task checks:
 - [ ] `decomposition-results.json` exists in `artefacts/` folder
 - [ ] `threat-model-results.json` exists in `artefacts/` folder
-- [ ] `architecure-review.md` exists in `artefacts/` folder
+- [ ] `architecture-review.md` exists in `artefacts/` folder
 - [ ] `DESIGN-PHASE.md` exists in `artefacts/` folder
 
 ### 3. Implementation
