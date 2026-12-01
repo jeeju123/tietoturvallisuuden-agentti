@@ -88,47 +88,9 @@
             }
           },
           {
-            "shape": "trust-boundary-curve",
-            "width": 200,
-            "height": 100,
-            "zIndex": -1,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Boundary",
-              "name": "TB: Internet",
-              "description": "",
-              "isTrustBoundary": true,
-              "hasOpenThreats": false,
-              "crossingFlows": [],
-              "containedElements": []
-            },
-            "labels": [
-              "TB: Internet"
-            ],
-            "id": "9e1b4d11-1205-4e59-8648-56e18159a8cf",
-            "source": {
-              "x": 498,
-              "y": 420
-            },
-            "target": {
-              "x": 640,
-              "y": 150
-            },
-            "vertices": [
-              {
-                "x": 560,
-                "y": 380
-              },
-              {
-                "x": 630,
-                "y": 260
-              }
-            ]
-          },
-          {
             "position": {
               "x": 1150,
-              "y": 420
+              "y": 410.00000000000057
             },
             "size": {
               "width": 240,
@@ -141,8 +103,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "3b90d07a-0984-4a5e-952a-c42c7cda3355",
             "zIndex": -1,
+            "id": "3b90d07a-0984-4a5e-952a-c42c7cda3355",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "TB: Observability tier",
@@ -151,7 +113,8 @@
               "hasOpenThreats": false,
               "crossingFlows": [
                 "27f4f35d-4551-4fa6-aaae-80c68f40d1e6",
-                "c70605d5-f202-4381-b6c3-41de380663f3"
+                "c70605d5-f202-4381-b6c3-41de380663f3",
+                "e55426c0-994a-4eaa-a1c6-f5fd7d4bdfa3"
               ],
               "containedElements": [
                 "be2e7352-6a55-4e7c-9225-4211e3ba3a74"
@@ -174,8 +137,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "3b7e11c9-c088-48ce-b244-20d66f51d3ad",
             "zIndex": -1,
+            "id": "3b7e11c9-c088-48ce-b244-20d66f51d3ad",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "TB: Data tier",
@@ -190,6 +153,48 @@
                 "154fa76e-43d8-48c8-a7d8-12b33ad12835"
               ]
             }
+          },
+          {
+            "shape": "trust-boundary-curve",
+            "width": 200,
+            "height": 100,
+            "zIndex": -1,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Boundary",
+              "name": "TB: Internet",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [],
+              "containedElements": []
+            },
+            "labels": [
+              "TB: Internet"
+            ],
+            "id": "9e1b4d11-1205-4e59-8648-56e18159a8cf",
+            "source": {
+              "x": 460,
+              "y": 440
+            },
+            "target": {
+              "x": 590,
+              "y": 100
+            },
+            "vertices": [
+              {
+                "x": 560,
+                "y": 380
+              },
+              {
+                "x": 630,
+                "y": 260
+              },
+              {
+                "x": 630,
+                "y": 150
+              }
+            ]
           },
           {
             "position": {
@@ -299,7 +304,7 @@
             "data": {
               "type": "tm.Actor",
               "name": "Organization's \ninternal service",
-              "description": "",
+              "description": "Organization's service uses the feeds",
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -329,6 +334,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 3,
             "ports": {
               "groups": {
                 "top": {
@@ -412,7 +418,6 @@
               ]
             },
             "id": "2e181f12-7423-4873-a001-17c626a9dc30",
-            "zIndex": 3,
             "data": {
               "type": "tm.Process",
               "name": "REST API GW\n(usage plan +\n API key)",
@@ -449,6 +454,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 4,
             "ports": {
               "groups": {
                 "top": {
@@ -532,7 +538,6 @@
               ]
             },
             "id": "70e14fbf-1572-484e-bb16-6f241a19a794",
-            "zIndex": 4,
             "data": {
               "type": "tm.Process",
               "name": "WAFv2 (rate limit + \nCommon Rule Set)",
@@ -572,6 +577,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 5,
             "ports": {
               "groups": {
                 "top": {
@@ -655,7 +661,6 @@
               ]
             },
             "id": "be2e7352-6a55-4e7c-9225-4211e3ba3a74",
-            "zIndex": 5,
             "data": {
               "type": "tm.Store",
               "name": "CloudWatch \nlog storage",
@@ -683,7 +688,7 @@
             },
             "attrs": {
               "text": {
-                "text": "S3 object storage \n(folders and manifest)"
+                "text": "S3 object storage \n(feeds and manifest)"
               },
               "topLine": {
                 "strokeWidth": 1.5,
@@ -696,6 +701,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 6,
             "ports": {
               "groups": {
                 "top": {
@@ -779,11 +785,10 @@
               ]
             },
             "id": "154fa76e-43d8-48c8-a7d8-12b33ad12835",
-            "zIndex": 6,
             "data": {
               "type": "tm.Store",
-              "name": "S3 object storage \n(folders and manifest)",
-              "description": "Object storage where periodic execution task uploads new files and distributor lambda generates presigned requests / forwards data from",
+              "name": "S3 object storage \n(feeds and manifest)",
+              "description": "Object storage where periodic execution task uploads new feeds and distributor lambda generates presigned requests / forwards data from",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -817,6 +822,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 7,
             "ports": {
               "groups": {
                 "top": {
@@ -900,7 +906,6 @@
               ]
             },
             "id": "dc3eaa27-fce3-4481-92e9-ddb41ffcdd7f",
-            "zIndex": 7,
             "data": {
               "type": "tm.Process",
               "name": "Distributor Lambda",
@@ -918,16 +923,16 @@
           },
           {
             "position": {
-              "x": 367.5,
+              "x": 337.5,
               "y": 300.00000000000057
             },
             "size": {
-              "width": 120,
+              "width": 150,
               "height": 60
             },
             "attrs": {
               "text": {
-                "text": "CI/CD Runner"
+                "text": "Unauthenticated client /\n CI/CD Runner"
               },
               "body": {
                 "stroke": "#333333",
@@ -937,6 +942,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 8,
             "ports": {
               "groups": {
                 "top": {
@@ -1020,11 +1026,10 @@
               ]
             },
             "id": "ef2136ff-1e7d-4e9d-9335-353d95f47f46",
-            "zIndex": 8,
             "data": {
               "type": "tm.Actor",
-              "name": "CI/CD Runner",
-              "description": "",
+              "name": "Unauthenticated client /\n CI/CD Runner",
+              "description": "Any unauthenticated client. Used by CI/CD",
               "isTrustBoundary": false,
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -1523,7 +1528,7 @@
             "data": {
               "type": "tm.Flow",
               "name": "HTTPS GET (Presigned URL, TTL 5min)",
-              "description": "With the Presigned URL from API, user is forwarded to download the folder. TTL for URL is 5 minutes",
+              "description": "With the Presigned URL from API, user is forwarded to download the feed object. TTL for URL is 5 minutes",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -1559,12 +1564,78 @@
                 "y": 80
               },
               {
+                "x": 1270,
+                "y": 80
+              },
+              {
                 "x": 1410,
                 "y": 110
               },
               {
                 "x": 1545,
                 "y": 230
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "APIGW logs to",
+              "description": "APIGW execution logs",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "3b90d07a-0984-4a5e-952a-c42c7cda3355"
+              ]
+            },
+            "labels": [
+              "APIGW logs to"
+            ],
+            "id": "e55426c0-994a-4eaa-a1c6-f5fd7d4bdfa3",
+            "source": {
+              "x": 820,
+              "y": 400
+            },
+            "target": {
+              "cell": "be2e7352-6a55-4e7c-9225-4211e3ba3a74",
+              "port": "9f03f115-23ff-4b59-ae4e-b856f31cc6ff"
+            },
+            "vertices": [
+              {
+                "x": 890,
+                "y": 550
+              },
+              {
+                "x": 1000,
+                "y": 610
+              },
+              {
+                "x": 1210,
+                "y": 610
               }
             ]
           }
